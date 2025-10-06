@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoKu - Belanja Online Mudah dan Murah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans antialiased bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center">
+                    <i class="fas fa-store text-blue-600 text-2xl mr-2"></i>
+                    <span class="font-bold text-xl text-gray-800">TokoKu</span>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-gray-700 hover:text-blue-600 transition">Beranda</a>
+                    <a href="#produk" class="text-gray-700 hover:text-blue-600 transition">Produk</a>
+                    <a href="#kategori" class="text-gray-700 hover:text-blue-600 transition">Kategori</a>
+                    <a href="#kontak" class="text-gray-700 hover:text-blue-600 transition">Kontak</a>
+                </nav>
+
+                <!-- Ikon Aksi -->
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-user text-xl"></i>
+                    </button>
+                    <!-- Ikon Keranjang -->
+                    <button id="cart-icon" class="relative text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <!-- Menu Mobile -->
+                    <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Menu Mobile -->
+            <nav id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#beranda" class="block py-2 text-gray-700 hover:text-blue-600">Beranda</a>
+                <a href="#produk" class="block py-2 text-gray-700 hover:text-blue-600">Produk</a>
+                <a href="#kategori" class="block py-2 text-gray-700 hover:text-blue-600">Kategori</a>
+                <a href="#kontak" class="block py-2 text-gray-700 hover:text-blue-600">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section / Banner -->
+        <section id="beranda" class="relative bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+            <div class="container mx-auto px-4 py-24 md:py-36">
+                <div class="md:w-1/2">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Promo Akhir Tahun!</h1>
+                    <p class="text-lg mb-6">Diskon hingga 50% untuk berbagai produk pilihan. Buruan, sebelum kehabisan!</p>
+                    <a href="#produk" class="bg-white text-blue-600 font-bold py-3 px-6 rounded-full hover:bg-gray-100 transition">Belanja Sekarang</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kategori Unggulan -->
+        <section id="kategori" class="py-12">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold text-center mb-8">Belanja Berdasarkan Kategori</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="#" class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                        <i class="fas fa-tshirt text-4xl text-blue-500 mb-3"></i>
+                        <p class="font-semibold">Pakaian Pria</p>
+                    </a>
+                    <a href="#" class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                        <i class="fas fa-female text-4xl text-pink-500 mb-3"></i>
+                        <p class="font-semibold">Pakaian Wanita</p>
+                    </a>
+                    <a href="#" class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                        <i class="fas fa-laptop text-4xl text-gray-600 mb-3"></i>
+                        <p class="font-semibold">Elektronik</p>
+                    </a>
+                    <a href="#" class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-md transition">
+                        <i class="fas fa-gem text-4xl text-purple-500 mb-3"></i>
+                        <p class="font-semibold">Perhiasan</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produk Unggulan -->
+        <section id="produk" class="py-12 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold text-center mb-8">Produk Unggulan</h2>
+                
+                <!-- Product Grid -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Kartu produk akan dimasukkan di sini oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold text-center mb-8">Apa Kata Mereka?</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"Kualitas produk sangat bagus dan pengiriman cepat. Sangat puas berbelanja di TokoKu!"</p>
+                        <p class="font-semibold">- Andi Pratama</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"Pelayanan customer service yang ramah dan responsif. Recommended!"</p>
+                        <p class="font-semibold">- Siti Nurhaliza</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="far fa-star text-yellow-400"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">"Harga bersaing dan banyak pilihan produk. Pasti akan belanja lagi di sini."</p>
+                        <p class="font-semibold">- Budi Santoso</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-4">TokoKu</h3>
+                    <p class="text-gray-400">Solusi belanja online terpercaya untuk kebutuhan Anda.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Layanan</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#" class="hover:text-white">Cara Pemesanan</a></li>
+                        <li><a href="#" class="hover:text-white">Pengiriman</a></li>
+                        <li><a href="#" class="hover:text-white">Pengembalian</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Bantuan</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-white">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Ikuti Kami</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 TokoKu. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="p-4 sm:p-6">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <h3 class="text-xl font-semibold text-gray-900">Detail Produk</h3>
+                    <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times fa-lg"></i>
+                    </button>
+                </div>
+                <!-- Modal Body -->
+                <div class="mt-4 md:flex md:space-x-6">
+                    <div class="md:w-1/2 flex-shrink-0">
+                        <img id="modal-image" src="https://placehold.co/400x400" alt="Product Image" class="w-full h-auto object-contain rounded-lg max-h-80">
+                    </div>
+                    <div class="mt-4 md:mt-0 md:w-1/2">
+                        <span id="modal-category" class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Kategori</span>
+                        <h4 id="modal-product-name" class="text-2xl font-bold text-gray-800 my-2">Nama Produk</h4>
+                        <p id="modal-price" class="text-3xl font-light text-blue-600 mb-4">Rp 0</p>
+                        <p id="modal-description" class="text-gray-600 text-sm leading-relaxed">Deskripsi produk akan muncul di sini.</p>
+                        <button id="modal-add-to-cart" class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2">
+                            <i class="fas fa-cart-plus"></i>
+                            <span>Tambah ke Keranjang</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="absolute right-0 top-0 h-full w-80 bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col h-full">
+                <div class="flex justify-between items-center p-4 border-b">
+                    <h2 class="text-xl font-semibold">Keranjang Belanja</h2>
+                    <button id="close-sidebar-btn" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times fa-lg"></i>
+                    </button>
+                </div>
+                <div id="cart-items-container" class="flex-grow overflow-y-auto p-4">
+                    <!-- Item keranjang akan dimasukkan di sini oleh JavaScript -->
+                </div>
+                <div class="border-t p-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold">Total:</span>
+                        <span id="cart-total-price" class="text-xl font-bold text-blue-600">Rp 0</span>
+                    </div>
+                    <button id="checkout-button" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        Checkout via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50"></div>
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</body>
+</html>
